@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+.DS_Store
+*.app
+*.dSYM
+.idea/
+.vscode/
