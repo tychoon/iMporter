@@ -881,7 +881,7 @@ final class MetadataStore {
     init() {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
-        let dir = base.appendingPathComponent("PhotoFlow", isDirectory: true)
+        let dir = base.appendingPathComponent("iMporter", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         self.url = dir.appendingPathComponent("meta-cache.json")
         if let data = try? Data(contentsOf: url),

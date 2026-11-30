@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 @main
-struct PhotoFlowApp: App {
+struct iMporterApp: App {
 
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 

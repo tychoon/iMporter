@@ -10,7 +10,7 @@ final class ImportLedger: ObservableObject {
 
     @Published private(set) var importedIDs: Set<String> = []
 
-    private let defaultsKey = "PhotoFlow.importedIDs.v1"
+    private let defaultsKey = "iMporter.importedIDs.v1"
 
     private init() {
         if let stored = UserDefaults.standard.array(forKey: defaultsKey) as? [String] {

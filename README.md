@@ -1,24 +1,48 @@
 # iMporter
 
-A native macOS app for browsing, filtering and importing photos and videos from a
-connected iPhone over USB — built to fill the day-to-day gaps of Apple's Image Capture.
+A native macOS app for browsing, filtering and importing photos and videos from an
+iPhone connected over USB — built to fill the gaps Apple's Image Capture leaves in the
+day-to-day workflow.
 
-Apple's Image Capture gives you a flat thumbnail wall and an "Import All" button.
-iMporter is meant for the part before that: look at what is on the phone, throw away
-what you don't need, and only then copy.
+Image Capture gives you a flat thumbnail wall and an "Import All" button. iMporter is
+about the step before that: look at what is actually on the phone, throw away what you
+don't need, and only then copy.
+
+> ## ⚠️ Read this first: four things iMporter cannot do
+>
+> iMporter is built entirely on `ImageCaptureCore`. Over a USB/PTP connection that
+> framework does not expose the following, so these are **framework-level limitations,
+> not bugs waiting for a pull request**:
+>
+> 1. **Deleting files on the iPhone has no effect.** The delete call reports success,
+>    the asset stays on the device and comes back after reconnecting. iMporter therefore
+>    reads the file back to verify and never claims a deletion that did not happen — to
+>    actually delete, use Image Capture or the phone itself.
+> 2. **Media type cannot be read from the device.** The only information available is
+>    the file extension / coarse UTI (JPEG, HEIC, MOV, MP4). Whether something is a
+>    screenshot, selfie, panorama, burst, slow-motion clip or time-lapse is not exposed,
+>    so filtering by media kind is **extension-based only**.
+> 3. **Albums created on the iPhone are not reachable.** `ICCameraDevice.mediaFiles` is a
+>    flat list and `ICCameraFolder` only mirrors the DCIM directory tree. Albums in the
+>    Photos library — including ones you created yourself — cannot be listed.
+> 4. **Live Photos arrive without the motion component.** `ICCameraFile` exposes
+>    `sidecarFiles` and `pairedRawImage` but no paired-video property, so a Live Photo
+>    imports as a still image.
+>
+> All four were reproduced on a real device; environment and detail are in
+> [Known limitations](#known-limitations).
 
 ## Features
 
-- Auto-connect to the device and stream thumbnails into a waterfall grid
+- Auto-connects to the device and streams thumbnails into a waterfall grid
 - Filter by media kind (photo / video), date range and device
-- Single-click to preview, double-click / space for the full-screen viewer, inline
+- Single click to preview, double click or space for the full-screen viewer, inline
   video playback with AVKit
 - Multi-select with ⌘-click and marquee (drag) selection
 - Batch import with per-file progress, plus an import ledger that skips files already
   copied in a previous session
 - Deletion requests are verified by reading bytes back from the device instead of
-  trusting the callback, so a "success" is never reported when the file is still there
-  (see limitations below)
+  trusting the callback, so a "success" is never reported while the file is still there
 
 ## Requirements
 
@@ -35,28 +59,48 @@ swift build -c release
 # or: open Package.swift
 ```
 
-`Resources/Info.plist` holds the bundle metadata. To produce a standalone `.app`,
-wrap the built executable in an app bundle and copy `assets/iMporter-AppIcon.icns`
-into `Contents/Resources/`.
+`Resources/Info.plist` holds the bundle metadata. To produce a standalone `.app`, wrap
+the built executable in an app bundle and copy `assets/iMporter-AppIcon.icns` into
+`Contents/Resources/`.
 
 ## Known limitations
 
-All of the following were reproduced on macOS 27.2.1 (26B131) with an iPhone 12 Pro Max
-and are **not** limitations of this app — they come from what ImageCaptureCore exposes
-over USB/PTP. They have been reported to Apple.
+### 1. Deleting on the device does not work
 
-| Area | Behaviour |
-| --- | --- |
-| Deleting on device | Deleting via ImageCaptureCore reports success but the asset is not removed from the iPhone; it reappears after reconnecting. Image Capture.app behaves identically, so the cause is on the iOS side of the PTP session. iMporter reads the file back to verify, and when the device refuses it offers to open Image Capture. |
-| Albums | `ICCameraDevice.mediaFiles` is a flat list and `ICCameraFolder` only mirrors the DCIM directory layout. Albums from the Photos library, including user-created ones, are not reachable. |
-| Live Photos | `ICCameraFile` exposes `sidecarFiles` and `pairedRawImage`, but no paired video. The motion component is generally not exposed, so Live Photos import as still images. |
-| Media types | Screenshot / selfie / panorama / burst / slow-motion / time-lapse classification is not available; only coarse UTIs (JPEG, HEIC, MPEG-4) are provided. |
+A delete request sent through `ImageCaptureCore` either gets silently dropped or only
+removes the DCIM entry without updating `Photos.sqlite`, so the asset reconnects back
+into existence. Apple's own Image Capture behaves identically, which points at the iOS
+side of the PTP session rather than at client code. iMporter does not trust the
+completion callback: it re-reads the file from the device to confirm, and when the
+device refuses, offers to open Image Capture instead.
+
+### 2. Media type is inferred from the file extension
+
+The framework hands out coarse UTIs only. Screenshot / selfie / panorama / burst /
+slow-motion / time-lapse classification is unavailable, so grouping and filtering by
+"media type" in iMporter works off the extension and is therefore approximate. (Known
+future gap: a HEIC screenshot and a HEIC photo are indistinguishable at this layer.)
+
+### 3. Only the DCIM tree, never the album structure
+
+`ICCameraDevice.mediaFiles` returns a flat list of files; `ICCameraFolder` can walk the
+DCIM hierarchy but nothing above it. Albums defined in the Photos library — albums you
+created, smart albums, shared albums — are outside what the USB session exposes.
+
+### 4. No paired video for Live Photos
+
+`ICCameraFile` has `sidecarFiles` and `pairedRawImage`, but no counterpart to the
+`pairedVideo` concept the Photos framework has. The motion component is generally not
+delivered over this path, so a Live Photo ends up on the Mac as a single still.
+
+All of the above were reproduced on macOS 27.2.1 (26B131) with an iPhone 12 Pro Max,
+and have been reported to Apple via Feedback Assistant.
 
 ## Privacy
 
 iMporter talks to the device exclusively through ImageCaptureCore. It makes no network
-requests, collects no analytics and writes nothing outside the destination folder you
-choose (plus an import ledger used to skip duplicates).
+requests, collects no analytics, and writes nothing outside the destination folder you
+choose (plus a small import ledger used to skip duplicates).
 
 ## Status
 

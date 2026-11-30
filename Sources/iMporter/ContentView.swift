@@ -18,7 +18,7 @@ struct ContentView: View {
     @State private var lastImportedTarget: URL?
 
     /// 用户自选过的导入目录，持久化保存；空字符串表示还没选过
-    @AppStorage("PhotoFlow.importDirectory") private var importDirectoryPath: String = ""
+    @AppStorage("iMporter.importDirectory") private var importDirectoryPath: String = ""
 
     /// 空格预览
     @State private var previewItem: MediaItem?

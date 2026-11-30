@@ -28,7 +28,7 @@ final class PreviewLoader: ObservableObject {
 
     private static let cacheDirectory: URL = {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("PhotoFlowPreview", isDirectory: true)
+            .appendingPathComponent("iMporterPreview", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }()
