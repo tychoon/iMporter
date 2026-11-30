@@ -1,5 +1,7 @@
 # iMporter
 
+**English** | [简体中文](README.zh-CN.md)
+
 A native macOS app for browsing, filtering and importing photos and videos from an
 iPhone connected over USB — built to fill the gaps Apple's Image Capture leaves in the
 day-to-day workflow.
@@ -32,6 +34,19 @@ don't need, and only then copy.
 > All four were reproduced on a real device; environment and detail are in
 > [Known limitations](#known-limitations).
 
+## Download
+
+Grab the DMG from [Releases](https://github.com/tychoon/iMporter/releases), drag
+`iMporter.app` into `/Applications` and launch it.
+
+The build is **Apple Silicon only (arm64)** and signed ad-hoc, not notarized, so the
+first launch needs one extra step: right-click the app → **Open**, or clear the
+quarantine flag in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/iMporter.app
+```
+
 ## Features
 
 - Auto-connects to the device and streams thumbnails into a waterfall grid
@@ -46,7 +61,7 @@ don't need, and only then copy.
 
 ## Requirements
 
-- macOS 14 or later
+- macOS 14 or later, Apple Silicon (arm64) — no Intel slice is shipped
 - Xcode 15+ or the Swift 5.9 toolchain
 - An iPhone/iPad connected over USB, unlocked and trusted
 
@@ -110,3 +125,4 @@ expect the API and the UI to keep moving.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+*（内容由AI生成，仅供参考）*

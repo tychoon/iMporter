@@ -1,12 +1,23 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 5d07d2a0972a0d09c393d9e3d9083ecd_2babd2eeec9b11f1a20652540072b1e8
+    ReservedCode1: WPYoqYYs+ZCZLguZcUiffRBGF3sdoouohKGpC0H07GIduQUbb2lIC4Dhg5HGnjsIwsI1kkOCy7HOeXl5TSjqvw6BHSy6a1RO0oJ0i81y/ufunlABJSMxAWyugKV/Jw10+h2USQGz9x1kH2chSipH2qRtIfKaRoAlUUJmsTi8zEXP8KYc1MvsU/rDksE=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 5d07d2a0972a0d09c393d9e3d9083ecd_2babd2eeec9b11f1a20652540072b1e8
+    ReservedCode2: WPYoqYYs+ZCZLguZcUiffRBGF3sdoouohKGpC0H07GIduQUbb2lIC4Dhg5HGnjsIwsI1kkOCy7HOeXl5TSjqvw6BHSy6a1RO0oJ0i81y/ufunlABJSMxAWyugKV/Jw10+h2USQGz9x1kH2chSipH2qRtIfKaRoAlUUJmsTi8zEXP8KYc1MvsU/rDksE=
+---
+
 # iMporter
+
+[English](README.md) | **简体中文**
 
 一款原生 macOS 应用，用于浏览、筛选并导入通过 USB 连接的 iPhone 上的照片与视频，
 目标很具体：补上 Apple「图像捕捉」在日常使用中不够用的那一段流程。
 
 「图像捕捉」给的是一面平铺缩略图和「全部导入」。iMporter 关心的是导入之前那一步：
 先看清楚手机里到底有什么，把不要的挑出来，再决定拷什么。
-
-English: [README.md](README.md)
 
 > ## ⚠️ 使用前必读：iMporter 做不到的四件事
 >
@@ -26,6 +37,18 @@ English: [README.md](README.md)
 >
 > 以上四条均已在真机复现，环境与细节见下方「已知限制」。
 
+## 下载
+
+到 [Releases](https://github.com/tychoon/iMporter/releases) 下载 DMG，把 `iMporter.app`
+拖进「应用程序」文件夹即可运行。
+
+当前构建**仅支持 Apple Silicon（arm64）**，且为 ad-hoc 签名、未经过公证，首次打开需要
+多做一步：右键点应用 → **打开**，或在终端清除隔离属性：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/iMporter.app
+```
+
 ## 功能
 
 - 自动连接设备，缩略图以瀑布流形式加载
@@ -37,7 +60,7 @@ English: [README.md](README.md)
 
 ## 环境要求
 
-- macOS 14 或更高
+- macOS 14 或更高，且为 Apple Silicon（arm64，未提供 Intel 版本）
 - Xcode 15+ 或 Swift 5.9 工具链
 - iPhone / iPad 通过 USB 连接，已解锁并信任本机
 
@@ -94,3 +117,4 @@ iMporter 仅通过 ImageCaptureCore 与设备通信。不发起任何网络请�
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+*（内容由AI生成，仅供参考）*
