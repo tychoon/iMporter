@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 5d07d2a0972a0d09c393d9e3d9083ecd_2babd2eeec9b11f1a20652540072b1e8
-    ReservedCode1: WPYoqYYs+ZCZLguZcUiffRBGF3sdoouohKGpC0H07GIduQUbb2lIC4Dhg5HGnjsIwsI1kkOCy7HOeXl5TSjqvw6BHSy6a1RO0oJ0i81y/ufunlABJSMxAWyugKV/Jw10+h2USQGz9x1kH2chSipH2qRtIfKaRoAlUUJmsTi8zEXP8KYc1MvsU/rDksE=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 5d07d2a0972a0d09c393d9e3d9083ecd_2babd2eeec9b11f1a20652540072b1e8
-    ReservedCode2: WPYoqYYs+ZCZLguZcUiffRBGF3sdoouohKGpC0H07GIduQUbb2lIC4Dhg5HGnjsIwsI1kkOCy7HOeXl5TSjqvw6BHSy6a1RO0oJ0i81y/ufunlABJSMxAWyugKV/Jw10+h2USQGz9x1kH2chSipH2qRtIfKaRoAlUUJmsTi8zEXP8KYc1MvsU/rDksE=
----
-
 # iMporter
 
 [English](README.md) | **简体中文**
@@ -117,4 +106,3 @@ iMporter 仅通过 ImageCaptureCore 与设备通信。不发起任何网络请�
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
-*（内容由AI生成，仅供参考）*

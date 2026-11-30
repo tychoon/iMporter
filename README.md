@@ -125,4 +125,3 @@ expect the API and the UI to keep moving.
 ## License
 
 MIT — see [LICENSE](LICENSE).
-*（内容由AI生成，仅供参考）*
