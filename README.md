@@ -1,5 +1,9 @@
 # iMporter
 
+<p align="center">
+  <img src="assets/iMporter-iM-icon-1024.png" width="120" alt="iMporter icon">
+</p>
+
 **English** | [简体中文](README.zh-CN.md)
 
 A native macOS app for browsing, filtering and importing photos and videos from an
@@ -46,6 +50,18 @@ quarantine flag in Terminal:
 ```bash
 xattr -dr com.apple.quarantine /Applications/iMporter.app
 ```
+
+## Screenshots
+
+**Browse what is on the phone** — thumbnails stream in as a waterfall grid, with the
+filter sidebar on the left.
+
+![Waterfall grid of the connected iPhone](docs/screenshot-grid.jpg)
+
+**Pick a batch, then import** — ⌘-click or drag to select, the detail panel shows what
+is queued.
+
+![Multi-selection with the detail panel](docs/screenshot-selection.jpg)
 
 ## Features
 

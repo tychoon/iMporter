@@ -1,5 +1,9 @@
 # iMporter
 
+<p align="center">
+  <img src="assets/iMporter-iM-icon-1024.png" width="120" alt="iMporter icon">
+</p>
+
 [English](README.md) | **简体中文**
 
 一款原生 macOS 应用，用于浏览、筛选并导入通过 USB 连接的 iPhone 上的照片与视频，
@@ -37,6 +41,16 @@
 ```bash
 xattr -dr com.apple.quarantine /Applications/iMporter.app
 ```
+
+## 截图
+
+**先看清楚手机里有什么**——缩略图以瀑布流形式加载，左侧为筛选侧栏。
+
+![已连接 iPhone 的瀑布流网格](docs/screenshot-grid.jpg)
+
+**框一批出来，再导入**——⌘ 点选或拖拽框选，详情面板显示待处理项。
+
+![多选与详情面板](docs/screenshot-selection.jpg)
 
 ## 功能
 
