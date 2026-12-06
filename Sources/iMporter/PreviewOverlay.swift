@@ -495,18 +495,15 @@ struct QuickLookOverlay: View {
                 footerBar
             }
         }
-        .onContinuousHover { phase in
-            switch phase {
-            case .active(let point):
-                let previous = lastPointerPoint ?? point
-                lastPointerPoint = point
-                if abs(point.x - previous.x) > 0.5 || abs(point.y - previous.y) > 0.5 {
-                    revealControls()
-                }
-            case .ended:
-                lastPointerPoint = nil
+        .modifier(PointerHoverTracker(onMove: { point in
+            let previous = lastPointerPoint ?? point
+            lastPointerPoint = point
+            if abs(point.x - previous.x) > 0.5 || abs(point.y - previous.y) > 0.5 {
+                revealControls()
             }
-        }
+        }, onEnd: {
+            lastPointerPoint = nil
+        }))
         .onReceive(Self.controlsHeartbeat) { now in
             guard controlsVisible, controlsHoverCount == 0 else { return }
             guard now.timeIntervalSince(lastPointerMove) >= controlsIdleInterval else { return }
@@ -514,7 +511,7 @@ struct QuickLookOverlay: View {
                 controlsVisible = false
             }
         }
-        .onChange(of: item.id) { _, _ in
+        .onChangeCompat(of: item.id) { _ in
             scale = 1
             showsLive = false
             revealControls()

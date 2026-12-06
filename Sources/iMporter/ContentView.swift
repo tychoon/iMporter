@@ -142,19 +142,46 @@ struct ContentView: View {
         }
     }
 
+    /// 侧栏 + 主区域的分栏容器。
+    /// macOS 13 起用 NavigationSplitView（侧栏可折叠、毛玻璃背景），
+    /// macOS 12 没有这个类型，退回 HSplitView（同样可拖动分隔条）。
+    @ViewBuilder
+    private var splitContainer: some View {
+        if #available(macOS 13.0, *), !Self.forcesLegacyLayout {
+            NavigationSplitView {
+                sidebarColumn
+            } detail: {
+                mainArea
+            }
+            .navigationSplitViewStyle(.balanced)
+        } else {
+            HSplitView {
+                sidebarColumn
+                    .frame(minWidth: 200, idealWidth: 240, maxWidth: 340)
+                mainArea
+                    .frame(minWidth: 520, maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+    }
+
+    /// 在新系统上也能跑一遍 macOS 12 的分栏实现，便于回归：
+    /// `IMPORTER_LEGACY_LAYOUT=1 open -a iMporter`
+    static var forcesLegacyLayout: Bool {
+        ProcessInfo.processInfo.environment["IMPORTER_LEGACY_LAYOUT"] == "1"
+    }
+
+    private var sidebarColumn: some View {
+        FilterSidebar(
+            filter: $filter,
+            columnWidth: $columnWidth,
+            items: library.items,
+            onPickDevice: { library.connect($0) }
+        )
+    }
+
     /// 已连上设备后的完整工作区
     private var libraryBrowser: some View {
-        NavigationSplitView {
-            FilterSidebar(
-                filter: $filter,
-                columnWidth: $columnWidth,
-                items: library.items,
-                onPickDevice: { library.connect($0) }
-            )
-        } detail: {
-            mainArea
-        }
-        .navigationSplitViewStyle(.balanced)
+        splitContainer
         .overlay(alignment: .bottom) { importBanner }
         .overlay {
             if let item = previewItem {
@@ -203,7 +230,7 @@ struct ContentView: View {
         } message: {
             Text(deleteBlockedNotice ?? "")
         }
-        .onChange(of: library.deleteError) { _, message in
+        .onChangeCompat(of: library.deleteError) { message in
             guard let message else { return }
             showToast(message)
             library.clearDeleteError()
@@ -237,7 +264,7 @@ struct ContentView: View {
                 requestDelete(selectedItems)
             }
         }
-        .onChange(of: selectionScopeKey) { _, _ in
+        .onChangeCompat(of: selectionScopeKey) { _ in
             // 切换分类后旧选择已不在当前结果里，这里显式清空，避免详情栏残留上一个分类的素材
             selection.removeAll()
             focusedID = nil
@@ -246,7 +273,7 @@ struct ContentView: View {
                 closePreview()
             }
         }
-        .onChange(of: library.items.count) { _, _ in
+        .onChangeCompat(of: library.items.count) { _ in
             selection = selection.filter { id in library.items.contains { $0.id == id } }
             if let item = previewItem,
                !library.items.contains(where: { $0.id == item.id }) {
@@ -969,7 +996,7 @@ struct InspectorView: View {
         }
         .background(Color(nsColor: .windowBackgroundColor))
         .onAppear(perform: ensureThumbnails)
-        .onChange(of: items.map(\.id)) { _, _ in ensureThumbnails() }
+        .onChangeCompat(of: items.map(\.id)) { _ in ensureThumbnails() }
     }
 
     private func ensureThumbnails() {
