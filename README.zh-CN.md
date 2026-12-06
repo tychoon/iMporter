@@ -35,7 +35,7 @@
 到 [Releases](https://github.com/tychoon/iMporter/releases) 下载 DMG，把 `iMporter.app`
 拖进「应用程序」文件夹即可运行。
 
-当前构建**仅支持 Apple Silicon（arm64）**，且为 ad-hoc 签名、未经过公证，首次打开需要
+当前构建为**通用版本（Apple Silicon + Intel 双架构）**，且为 ad-hoc 签名、未经过公证，首次打开需要
 多做一步：右键点应用 → **打开**，或在终端清除隔离属性：
 
 ```bash
@@ -63,7 +63,7 @@ xattr -dr com.apple.quarantine /Applications/iMporter.app
 
 ## 环境要求
 
-- macOS 14 或更高，且为 Apple Silicon（arm64，未提供 Intel 版本）
+- macOS 14 或更高，Apple Silicon 或 Intel 机型均可（发布包为通用二进制）
 - Xcode 15+ 或 Swift 5.9 工具链
 - iPhone / iPad 通过 USB 连接，已解锁并信任本机
 

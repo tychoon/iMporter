@@ -43,7 +43,7 @@ don't need, and only then copy.
 Grab the DMG from [Releases](https://github.com/tychoon/iMporter/releases), drag
 `iMporter.app` into `/Applications` and launch it.
 
-The build is **Apple Silicon only (arm64)** and signed ad-hoc, not notarized, so the
+The build is **universal (Apple Silicon + Intel)** and signed ad-hoc, not notarized, so the
 first launch needs one extra step: right-click the app → **Open**, or clear the
 quarantine flag in Terminal:
 
@@ -77,7 +77,7 @@ is queued.
 
 ## Requirements
 
-- macOS 14 or later, Apple Silicon (arm64) — no Intel slice is shipped
+- macOS 14 or later, on Apple Silicon or Intel — the release is a universal binary
 - Xcode 15+ or the Swift 5.9 toolchain
 - An iPhone/iPad connected over USB, unlocked and trusted
 
