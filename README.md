@@ -77,7 +77,8 @@ is queued.
 
 ## Requirements
 
-- macOS 14 or later, on Apple Silicon or Intel — the release is a universal binary
+- macOS 12 (Monterey) or later, on Apple Silicon or Intel — the release is a universal binary
+- On macOS 12 the sidebar is a plain split view: no collapsible sidebar, no material background
 - Xcode 15+ or the Swift 5.9 toolchain
 - An iPhone/iPad connected over USB, unlocked and trusted
 
@@ -89,6 +90,8 @@ cd iMporter
 swift build -c release
 # or: open Package.swift
 ```
+
+Ship a universal binary with `swift build -c release --arch arm64 --arch x86_64`.
 
 `Resources/Info.plist` holds the bundle metadata. To produce a standalone `.app`, wrap
 the built executable in an app bundle and copy `assets/iMporter-AppIcon.icns` into

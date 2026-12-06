@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "iMporter",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v12)],
     products: [
         .executable(name: "iMporter", targets: ["iMporter"])
     ],

@@ -63,7 +63,8 @@ xattr -dr com.apple.quarantine /Applications/iMporter.app
 
 ## 环境要求
 
-- macOS 14 或更高，Apple Silicon 或 Intel 机型均可（发布包为通用二进制）
+- macOS 12（Monterey）或更高，Apple Silicon 或 Intel 机型均可（发布包为通用二进制）
+- macOS 12 上侧栏为普通分栏视图，没有折叠按钮与毛玻璃背景
 - Xcode 15+ 或 Swift 5.9 工具链
 - iPhone / iPad 通过 USB 连接，已解锁并信任本机
 
@@ -75,6 +76,8 @@ cd iMporter
 swift build -c release
 # 或用 Xcode 打开 Package.swift
 ```
+
+需要通用二进制时用 `swift build -c release --arch arm64 --arch x86_64`。
 
 `Resources/Info.plist` 为打包元数据。要生成独立的 `.app`，把编译产物包进 app bundle，
 并将 `assets/iMporter-AppIcon.icns` 复制到 `Contents/Resources/`。
